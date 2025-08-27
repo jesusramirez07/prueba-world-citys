@@ -1,0 +1,76 @@
+<h2 mat-dialog-title>
+  {{ data.city.flagEmoji }} {{ data.city.name }} — {{ data.city.country }}
+</h2>
+
+<div mat-dialog-content>
+  <div class="cards">
+    <mat-card>
+      <mat-card-header>
+        <mat-icon>place</mat-icon>
+        <mat-card-title>Información general</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Región:</strong> {{ data.city.region || "—" }}</p>
+        <p>
+          <strong>Coordenadas:</strong> {{ data.city.lat }}, {{ data.city.lon }}
+        </p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card *ngIf="weather$ | async as w">
+      <mat-card-header>
+        <mat-icon>cloud</mat-icon>
+        <mat-card-title>Clima</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Temperatura:</strong> {{ w.tempC }} °C</p>
+        <p><strong>Descripción:</strong> {{ w.description }}</p>
+        <p><strong>Humedad:</strong> {{ w.humidity }} %</p>
+        <p><strong>Viento:</strong> {{ w.windMs }} m/s</p>
+        <p><strong>Sensación térmica:</strong> {{ w.feelsLikeC }} °C</p>
+        <img
+          *ngIf="w.icon"
+          [src]="'https://openweathermap.org/img/wn/' + w.icon + '@2x.png'"
+          alt="icono clima"
+        />
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card *ngIf="country$ | async as c">
+      <mat-card-header>
+        <mat-icon>flag</mat-icon>
+        <mat-card-title>País</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <p><strong>Población:</strong> {{ c.population }}</p>
+        <p><strong>Moneda:</strong> {{ c.currencies.join(", ") }}</p>
+        <p><strong>Idiomas:</strong> {{ c.languages.join(", ") }}</p>
+        <p><strong>Capital:</strong> {{ c.capital }}</p>
+        <p><strong>Región:</strong> {{ c.region }} — {{ c.subregion }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card *ngIf="data.city.funFacts?.length">
+      <mat-card-header>
+        <mat-icon>lightbulb</mat-icon>
+        <mat-card-title>Datos curiosos</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <ul>
+          <li *ngFor="let f of data.city.funFacts">{{ f }}</li>
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
+
+<div mat-dialog-actions align="end">
+  <a
+    mat-stroked-button
+    [href]="goMapsUrl(data.city.lat, data.city.lon)"
+    target="_blank"
+  >
+    Ver en Google Maps
+  </a>
+  <button mat-flat-button color="primary" (click)="close()">Cerrar</button>
+</div>

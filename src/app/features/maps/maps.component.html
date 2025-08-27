@@ -1,0 +1,25 @@
+<google-map
+  height="600px"
+  width="100%"
+  [center]="center"
+  [zoom]="zoom"
+  [options]="options"
+>
+  <map-marker
+    *ngFor="let c of cities"
+    [position]="{ lat: c.lat, lng: c.lon }"
+    [title]="c.name"
+    (mapClick)="openCity(c)"
+  >
+  </map-marker
+></google-map>
+<div class="cities-grid">
+  <button
+    mat-raised-button
+    color="primary"
+    *ngFor="let c of cities"
+    (click)="openCity(c)"
+  >
+    {{ c.flagEmoji }} {{ c.name }}
+  </button>
+</div>
